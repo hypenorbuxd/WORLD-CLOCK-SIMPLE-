@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple World Clock</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        padding: 20px;
+        background: #111;
+        color: #fff;
+        font-family: Arial;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .city-box {
+        background: #1c1c1c;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .city-box img {
+        width: 120px;
+        height: 90px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .info h2 { margin: 0 0 5px 0; }
+</style>
+</head>
+<body>
+
+<h1>🌍 Simple World Clock</h1>
+
+<div id="cities"></div>
+
+<script>
+const cities = [
+    {
+        name: "New York, USA",
+        timezone: "America/New_York",
+        img: "https://imgs.search.brave.com/xusJ7dKYIutUylPh-31Vy1GQ0pP_372wH3tgDFOLpeQ/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/YnJpdGFubmljYS5j/b20vMzMvNDgzMy0w/NTAtRjZFNDE1RkUv/RmxhZy1Vbml0ZWQt/U3RhdGVzLW9mLUFt/ZXJpY2EuanBn",
+        fact: "Known as the Big Apple."
+    },
+    {
+        name: "London, UK",
+        timezone: "Europe/London",
+        img: "https://imgs.search.brave.com/3dTuFBYvCMETRjzm85zE758a4A6F6bQBXAS-8uynQfQ/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzE1LzE1LzE3LzA3/LzM2MF9GXzE1MTUx/NzA3ODhfNWNoZ2tR/NWtnQXAyakc2eTFz/dWdVbmhoU3o2elE2/V1kuanBn",
+        fact: "Home of Big Ben."
+    },
+    {
+        name: "Tokyo, Japan",
+        timezone: "Asia/Tokyo",
+        img: "https://imgs.search.brave.com/iNbpG48heSqTRYXP937pIWBr9Cwu0tukjCPXXUTwzKE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wMjUv/MjMxLzc1OS9zbWFs/bC9qYXBhbnMtbmF0/aW9uYWwtZmxhZy1p/bWFnZS1waG90by5q/cGc",
+        fact: "A mix of modern and traditional culture."
+    },
+    {
+        name: "Kathmandu, Nepal",
+        timezone: "Asia/Kathmandu",
+        img: "https://imgs.search.brave.com/ANMT5me8H4pNuGopaaj5GCzN2cLC9Fx1eGL_D-qT5a8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTE3/MzYwMTI2OC9waG90/by9uZXBhbC1mbGFn/LmpwZz9zPTYxMng2/MTImdz0wJms9MjAm/Yz1KSnlRaEJEcjFI/QU9ITGpORHhpcDhO/Z0hpbDRleWd2N3R3/aHBzb012VEc4PQ",
+        fact: "Gateway to the Himalayas."
+    },
+    {
+        name: "Dubai, UAE",
+        timezone: "Asia/Dubai",
+        img: "https://imgs.search.brave.com/7jh8ph6AEedz9bT0iSoIxoiHVAiHrjFSNWmoVbErrMs/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMtbmEuc3NsLWlt/YWdlcy1hbWF6b24u/Y29tL2ltYWdlcy9J/LzUxZ25XZkVvdTZM/LmpwZw",
+        fact: "Home of Burj Khalifa."
+    }
+];
+
+function updateClock() {
+    const container = document.getElementById("cities");
+    container.innerHTML = "";
+
+    cities.forEach(city => {
+        const time = new Date().toLocaleString("en-US", { timeZone: city.timezone });
+
+        container.innerHTML += `
+            <div class="city-box">
+                <img src="${city.img}">
+                <div class="info">
+                    <h2>${city.name}</h2>
+                    <p><strong>Time:</strong> ${time}</p>
+                    <p><strong>Fact:</strong> ${city.fact}</p>
+                </div>
+            </div>
+        `;
+    });
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+
+</body>
+</html>
